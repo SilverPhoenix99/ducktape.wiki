@@ -1,6 +1,6 @@
 * **0.2.1** May 20, 2012
  * Added support for named hooks.
- * Added regexp support for validation in bindable attributes.
+ * Added `Regexp` support for validation in bindable attributes.
 
 * **0.2.0** May 20, 2012
  * Another version of `HookableArray` with clearer method hooks and wrappers.
