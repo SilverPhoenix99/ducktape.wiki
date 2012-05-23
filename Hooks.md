@@ -91,6 +91,8 @@ To remove a single hook from an event, call the `#remove_hook` with the name of 
 
 ## Handlers
 
+Handlers are like hooks, but stop execution at the first call that returns a value other than `false` or `nil` and returns that value.
+
 ## Hookable arrays and hashes
 
 A `Ducktape::HookableArray` is a wrapper for arrays that allows you to add hooks to modifiers of the array. The same concept applies to `Ducktape::HookableHash` in relation to hashes.
