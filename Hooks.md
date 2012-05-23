@@ -91,7 +91,7 @@ To remove a single hook from an event, call the `#remove_hook` with the name of 
 
 ## Handlers
 
-Handlers are like hooks, but stop execution at the first call that returns a value other than `false` or `nil` and returns that value.
+Handlers are like hooks, but stop execution at the first call that returns a value other than `false` or `nil` and returns that value. To call the hooks as if they were handlers, instead of using `#call_hooks` use the `#call_handlers` method, with the same parameters.
 
 ## Hookable arrays and hashes
 
