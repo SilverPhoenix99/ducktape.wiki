@@ -1,4 +1,4 @@
-Ducktape comes with hooks that provide event notification to observer objects. Hooks are what power the `on_changed` for bindable attributes.
+Ducktape comes with hooks that provide event notification to observer objects. Hooks are what power the `#on_changed` method for bindable attributes.
 
 You can easily define a hook by using `def_hook`:
 
