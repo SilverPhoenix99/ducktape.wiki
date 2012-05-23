@@ -1,6 +1,6 @@
 Ducktape comes with hooks that provide event notification to observer objects. Hooks are what power the `#on_changed` method for bindable attributes.
 
-You can easily define a hook by using `def_hook`:
+You can easily define a hook by using `::def_hook`:
 
 ```ruby
 def called_load(event, owner)
@@ -37,7 +37,7 @@ The output should be something like:
 ## Named hooks
 
 It is possible to define a hook by providing a method name. This makes it possible to separate logic from definition.
-Note that the method must exist for the instance that calls the hooks (through `call_hooks` or `call_handlers`).
+Note that the method must exist for the instance that calls the hooks (through `#call_hooks` or `#call_handlers`).
 
 ```ruby
 #class logic file
@@ -97,21 +97,21 @@ A `Ducktape::HookableArray` is a wrapper for arrays that allows you to add hooks
 To add a hook to a specific modifier you just have to pass a block to a method that has the same name as the modifier, prefixed with `on_`.
 
 There are three exceptions to the naming convention:
-* `HookableArray#<<`: pass the hook through the `on_append` method.
-* `HookableArray#[]=`: pass the hook through the `on_store` method.
-* `HookableHash#[]=`: pass the hook through the `on_store` method.
+* `HookableArray#<<`: pass the hook through the `#on_append` method.
+* `HookableArray#[]=`: pass the hook through the `#on_store` method.
+* `HookableHash#[]=`: pass the hook through the `#on_store` method.
 
 The parameters for all the hooks are very similar to the ones used for bindables:
 * the name of the event (for example, `'on_store'`)
 * the instance of `HookableArray` or `HookableHash` that triggered the hook
-* an array of the arguments that were passed to the method that triggered the hook (for example, the index and value of the `[]=` method)
+* an array of the arguments that were passed to the method that triggered the hook (for example, the index and value of the `#[]=` method)
 * and the result of the call to the method
 
 Additionally, there is a generic `on_changed` hook, that is called for every modifier. In this case, the parametes are:
 * the name of the event (for example, `'on_store'`)
 * the instance of `HookableArray` or `HookableHash` that triggered the hook
-* the name of the method (`"[]="`, `"<<"`, "sort!", etc...) that triggered the hook
-* an array of the arguments that were passed to the method that triggered the hook (for example, the index and value of the `[]=` method)
+* the name of the method (`'[]='`, `'<<'`, `'sort!'`, etc...) that triggered the hook
+* an array of the arguments that were passed to the method that triggered the hook (for example, the index and value of the `#[]=` method)
 * and the result of the call to the method
 
 Here is an example that shows how to use the hooks on a `HookableArray`:
