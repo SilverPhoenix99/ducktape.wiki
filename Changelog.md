@@ -1,3 +1,9 @@
+* **0.3.0** June 02, 2012
+ * Hook's interface now uses a hash for the "variable" parameter part.
+ * Hookable singleton classes can be defined through the `Hookable::make_hooks` or the class can be registered to automatically create hookable objects through `Hookable::def_hookable`.
+ * Hookable (that include Hookable or are registered through `::make_hooks`/`::def_hookable`) values are now supported for bindable attributes. This means that if the value changes, the bound attributes will be notified.
+ * <font color=red>This version is incompatible with previous versions.</font>
+
 * **0.2.1** May 20, 2012
  * Added support for named hooks.
  * Added `Regexp` support for validation in bindable attributes.
