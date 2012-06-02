@@ -264,8 +264,8 @@ Note that if validation is defined, then it will only happen after coercion is a
 You can watch for changes in a BA by using the public instance method `#on_changed(attr_name, &block)`. Here's an example:
 
 ```ruby
-def attribute_changed(event, owner, attr_name, new_value, old_value)
-  puts "#{owner.class}<#{owner.object_id.to_s(16)}> called the event #{event.inspect} and changed the attribute #{attr_name.inspect} from #{old_value.inspect} to #{new_value.inspect}"
+def attribute_changed(event, caller, parms)
+  puts "#{owner.class}<#{caller.object_id.to_s(16)}> called the event #{event.inspect} and changed the attribute #{params[:attribute].inspect} from #{params[:old_value].inspect} to #{params[:value].inspect}"
 end
 
 class X
