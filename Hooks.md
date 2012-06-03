@@ -15,7 +15,7 @@ class X
   def load
     # do other stuff here
 
-    call_hooks(:on_loaded)
+    call_hooks :on_loaded
   end
 end
 
@@ -23,7 +23,7 @@ x = X.new
 
 x.on_loaded method(:called_load)
 
-#if we didn't create a hook with def_hook we could still use:
+#if we hadn't called #def_hook we could still use:
 #x.add_hook :on_loaded, method(:called_load)
 
 x.load
