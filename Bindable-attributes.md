@@ -308,3 +308,73 @@ The `#on_changed` hook (not the `#on_changed` method itself) has the following a
  * the name of the BA (e.g.: `:attribute => 'age'`),
  * the new value (`:value`),
  * the old value (`:old_value`)
+
+## Hookable values
+
+BA's can be set with hookable values. When that value changes the bound objects will be notified and call their respective hooks. So, instead of doing this:
+
+```ruby
+x.name = x.name.chop
+```
+
+it is possible to simply do:
+
+```ruby
+x.name.chop!
+```
+
+A hookable object can be created through the `Hookable::make_hooks` or `Hookable::make_handlers` methods. Here's an example to make a hookable `Array#shift` method.
+
+```ruby
+x = 10.times.to_a
+
+class << x
+  include Ducktape::Hookable
+
+  make_hooks :shift
+end
+
+x.on_shift { |*args| puts "x.on_shift #{args.inspect}" }
+
+x.shift
+```
+
+The output is:
+
+```ruby
+=> 'x.on_shift ["on_shift", [1, 2, 3, 4, 5, 6, 7, 8, 9], {:event=>:shift, :args=>[], :result=>0}]'
+```
+
+Obviously, this method can be directly used on classes, but it will affect all objects of that class:
+
+```ruby
+class Array
+  include Ducktape::Hookable
+  
+  make_hooks :shift
+end
+```
+
+This can be undesirable, so it is not provided by default in ducktape. You can activate this feature for `Array`, `Hash` or `String` classes by requiring the corresponding `ducktape/ext/array`, `ducktape/ext/hash` or `ducktape/ext/string` file.
+
+Writing all this code can be cumbersome, so a `Ducktape::def_hookable` and a `Ducktape::hookable` methods are provided. The first one defines what methods are to be considered hookable for what class. The second one changes an object, wrapping some of its methods (the ones specified in `::def_hookable`) to become hookable. This method always returns the object that was provided for the parameter so that the method can be used inline with the object creation.
+
+Here's an example of how to use these methods:
+
+```ruby
+# define the #on_shift and #on_append methods and make #shift and #<< hookable
+Ducktape.def_hookable(Array, 'shift', '<<' => 'append')
+
+x = Ducktape.hookable 10.times.to_a
+x.on_shift { |*args| puts "on_shift #{args.inspect}" }
+
+x.shift
+```
+
+Output:
+
+```ruby
+=> 'on_shift ["on_shift", [1, 2, 3, 4, 5, 6, 7, 8, 9], {:event=>"shift", :args=>[], :result=>0}]'
+```
+
+By default, the `Array`, `Hash` and `String` classes are already registered and you can call `Ducktape::hookable` with those types of objects.
