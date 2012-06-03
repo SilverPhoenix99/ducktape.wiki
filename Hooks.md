@@ -34,6 +34,11 @@ The output should be something like:
 => 'X<14e35b4> called "on_loaded"'
 ```
 
+Hooks have three parameters:
+ * the name of the event (e.g.: `:on_loaded`),
+ * the object that is calling the hooks (typically `self`, which is the default value for this parameter),
+ * a hash with all other user defined parameters. As an example, [[Bindable attributes]] already have this parameter defined.
+
 ## Named hooks
 
 It is possible to define a hook by providing a method name. This makes it possible to separate logic from definition.
