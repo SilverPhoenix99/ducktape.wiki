@@ -3,10 +3,6 @@ Ducktape comes with hooks that provide event notification to observer objects. H
 You can easily define a hook by using `Hookable::def_hook`:
 
 ```ruby
-def called_load(event, owner)
-  puts "#{owner.class}<#{owner.object_id.to_s(16)}> called #{event.inspect}"
-end
-
 class X
   include Ducktape::Hookable
 
@@ -17,6 +13,10 @@ class X
 
     call_hooks :on_loaded
   end
+end
+
+def called_load(event, owner, _)
+  puts "#{owner.class}<#{owner.object_id.to_s(16)}> called #{event.inspect}"
 end
 
 x = X.new
@@ -43,14 +43,14 @@ Note that the method must exist for the instance that calls the hooks (through `
 #class logic file
 
 class Y
-  def called_load(event, owner)
+  def called_load(event, owner, _)
     puts "loaded #{self}" #self == owner
   end
 
   def load
     #do some stuff here
 
-    call_hooks(:on_loaded)
+    call_hooks :on_loaded
   end
 end
 ```
@@ -58,9 +58,7 @@ end
 ```ruby
 #instance definition file
 
-x = Y.tap do |y|
-  y.on_loaded :called_load
-end
+x = Y.new.tap { |y| y.on_loaded :called_load }
 
 x.load
 ```
