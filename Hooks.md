@@ -37,7 +37,7 @@ The output should be something like:
 Hooks have three parameters:
  * the name of the event (e.g.: `:on_loaded`),
  * the object that is calling the hooks (typically `self`, which is the default value for this parameter),
- * a hash with all other user defined parameters. As an example, [[Bindable attributes]] already have this parameter defined.
+ * a hash with all other user defined parameters. As an example, [Bindable attributes](Bindable-attributes#wiki-Hookable-change-notifications) already have this parameter defined.
 
 ## Named hooks
 
