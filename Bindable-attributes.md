@@ -259,7 +259,7 @@ The output would be:
 
 Note that if validation is defined, then it will only happen after coercion is applied.
 
-## Hookable change notifications
+## Hookable change notifications<a id="Hookable-change-notifications"/>
 
 You can watch for changes in a BA by using the public instance method `#on_changed`. Here's an example:
 
