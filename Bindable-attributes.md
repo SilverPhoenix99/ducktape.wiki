@@ -304,6 +304,7 @@ After calling `#name=`, the output should be something like:
 The `on_changed` hook has the following arguments:
 * the name of the event (in this case, `'on_changed'`)
 * the caller/owner of the BA (the instance that sent the message),
-* the name of the BA (`name`, `age`, `points`, etc...),
-* the new value,
-* the old value
+* a hash containing
+ * the name of the BA (e.g.: `:attribute => 'age'`),
+ * the new value (`:value`),
+ * the old value (`:old_value`)
