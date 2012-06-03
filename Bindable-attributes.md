@@ -261,7 +261,7 @@ Note that if validation is defined, then it will only happen after coercion is a
 
 ## Hookable change notifications
 
-You can watch for changes in a BA by using the public instance method `#on_changed(attr_name, &block)`. Here's an example:
+You can watch for changes in a BA by using the public instance method `#on_changed`. Here's an example:
 
 ```ruby
 def attribute_changed(event, caller, parms)
@@ -281,7 +281,7 @@ class X
     self.points = points
 
     # You can hook for any method available
-    %w'name age points'.each { |k, v| on_changed k, &method(:attribute_changed) }
+    %w'name age points'.each { |k, v| on_changed k, method(:attribute_changed) }
   end
 end
 
@@ -289,7 +289,7 @@ end
 x = X.new('Richad', 23, 150)
 
 # It's also useful to see changes outside of the class:
-x.on_changed 'name', &->(_, _, _, _, new_value) { puts "Hello #{new_value}!" }
+x.on_changed('name') { |_, _, parms| puts "Hello #{parms[:value]}!" }
 
 x.name = 'Richard'
 ```
@@ -301,7 +301,7 @@ After calling `#name=`, the output should be something like:
 => 'X<14e35b4> called the event "on_changed" and changed the attribute "name" from "Richad" to "Richard"'
 ```
 
-The `on_changed` hook has the following arguments:
+The `#on_changed` hook (not the `#on_changed` method itself) has the following arguments:
 * the name of the event (in this case, `'on_changed'`)
 * the caller/owner of the BA (the instance that sent the message),
 * a hash containing
