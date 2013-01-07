@@ -48,6 +48,8 @@ Note that the method must exist for the instance that calls the hooks (through `
 #class logic file
 
 class Y
+  include Ducktape::Hookable
+
   def called_load(event, owner, _)
     puts "loaded #{self}" #self == owner
   end
