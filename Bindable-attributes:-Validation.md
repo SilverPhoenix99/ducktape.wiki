@@ -78,4 +78,4 @@ class X
 end
 ```
 
-In short, you can have a single object or a proc, or an array of objects/procs to validate. If any of them returns "true" (i.e., not `nil` and not `false`), then the new value is accepted. Otherwise it will throw an `InvalidAttributeValueError`.
+In short, you can have a single object or a proc, or an array of objects/procs to validate. If any of them returns a _"truthy"_ value (i.e., not `nil` and not `false`), then the new value is accepted. Otherwise it will throw an `InvalidAttributeValueError`.
