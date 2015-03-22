@@ -5,7 +5,7 @@
 
 ## New features
 ### Non-breaking
-* Xml binding (e.g.: 'a/b/c').
+* Xml binding (e.g.: `'a/b/c'`).
 * Multi-sourced BA's.
 * Create DSL for BA construction.
 * Add special default event definitions for `Ducktape::def_hookable`. For example, define `append` for `<<`. This would allow the code `Ducktape.def_hookable(Array, '<<')` to automatically define the `'on_append'` event.
