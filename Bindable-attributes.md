@@ -311,7 +311,7 @@ The `#on_changed` hook (not the `#on_changed` method itself) has the following a
 
 ## Hookable values
 
-BA's can be set with hookable values. When that value changes the bound objects will be notified and call their respective hooks. So, instead of doing this:
+BA's can be set with hookable values. When that value changes, the bound objects will be notified and call their respective hooks. So, instead of doing this:
 
 ```ruby
 x.name = x.name.chop
