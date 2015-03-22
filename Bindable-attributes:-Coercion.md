@@ -11,7 +11,7 @@ class X
   bindable :my_float,
     validate: Numeric,
     default: 0.0,
-    coerce: ->(owner, value) { value = value.to_f; value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value) }
+    coerce: ->(owner, value) { [[value.to_f, 0.0].max, 1.0].min }
 end
 
 x = X.new
