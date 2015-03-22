@@ -46,6 +46,12 @@ Output:
 => "Richard"
 ```
 
+Since `BindingSource`'s are common, you can call `#bind` instead of manually creating one. Using the previous example, we could rewrite the binding like this:
+
+```ruby
+y.bind :other_name, x, :name
+```
+
 There are three types of direction for `BindingSource`:
 * `:both` - (default) Changes apply in both directions.
 * `:forward` - Changes only apply from the binding source BA to the destination BA.
@@ -69,7 +75,8 @@ end
 x = X.new
 
 y = Y.new
-y.other_name = Ducktape::BindingSource.new(x, :name, :reverse)
+y.bind :other_name, x, :name, :reverse
+# same as: y.other_name = Ducktape::BindingSource.new(x, :name, :reverse)
 
 y.other_name = 'Mary'
 
@@ -132,7 +139,7 @@ end
 x = X.new
 y = Y.new
 
-y.other_name = Ducktape::BindingSource.new(x, :name, :reverse)
+y.bind :other_name, x, :name, :reverse
 y.other_name = 'Alex'
 
 puts x.name
