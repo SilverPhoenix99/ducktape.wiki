@@ -26,7 +26,7 @@ Validation works with procs as well. In this case, a proc must have a single par
 class X
   include Ducktape::Bindable
 
-  bindable :name, validate: ->(value){ !value.nil? }
+  bindable :name, validate: ->(value) { !value.nil? }
 
   def initialize(name)
     self.name = name
