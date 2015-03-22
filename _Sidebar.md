@@ -3,6 +3,7 @@
  0. [[Default values|Bindable attributes: Default values]]
  0. [[Coercion|Bindable attributes: Coercion]]
  0. [[Read only / Write only|Bindable attributes: Read only and Write only]]
+ 0. [[Removing bindings|Bindable attributes: Removing bindings]]
 0. [[Hooks]]
 0. [[Changelog]]
 0. [[Future Work]]
