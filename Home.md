@@ -2,7 +2,4 @@ Welcome to the ducktape wiki!
 
 Ducktape is a gem for data binding and event notification.
 
-* [[Bindable attributes]]
-* [[Hooks]]
-* [[Changelog]]
-* [[Future Work]]
+Please refer to the Table of Contents in the sidebar for aditional navigation. If you want to dive right into the documentation, we suggest that you start at [[Hooks]] and [[Bindable Attributes]].
