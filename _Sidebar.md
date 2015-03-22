@@ -1,5 +1,6 @@
 0. [[Bindable Attributes]]
  0. [[Validation|Bindable attributes: Validation]]
+ 0. [[Default values|Bindable attributes: Default values]]
 0. [[Hooks]]
 0. [[Changelog]]
 0. [[Future Work]]
