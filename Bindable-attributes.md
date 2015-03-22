@@ -170,10 +170,6 @@ end
 
 Note that if you introduce validation without allowing nil, you must provide a default value, otherwise Ducktape will complain about the value not being initialized.
 
-## Validation
-
-
-
 ## Coercion
 
 While validation can help knowing when things aren't what we expect, sometimes what we really want is to force a value to remain in a domain. This is where coercion comes in.
