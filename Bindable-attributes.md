@@ -171,12 +171,18 @@ Following the last example we could validate `:name` as a String or a Symbol:
 class X
   include Ducktape::Bindable
 
-  bindable :name, validate: [String, Symbol]
+  bindable :name, default: '', validate: [String, Symbol]
 
   def initialize(name)
     self.name = name
   end
 end
+```
+
+In this case, name cannot be `nil`. It you wanted `nil` to be a valid, for example, you would just need to include it in the validation list:
+
+```ruby
+  bindable :name, validate: [String, Symbol, nil]
 ```
 
 Validation works with procs as well. In this case, a proc must have a single parameter which is the new value.
@@ -193,25 +199,34 @@ class X
 end
 ```
 
-Additionally, it has built-in support for regular expressions:
+Additionally, it has built-in support for regular expressions and ranges:
 
 ```ruby
 class X
   include Ducktape::Bindable
 
-  bindable :name, validate: /ruby/
+  bindable :name, validate: [/ruby/, nil]
+  bindable :rank, validate: [0..100, nil]
 
-  def initialize(name)
+  def initialize(name, rank)
     self.name = name
+    self.rank = rank
   end
 end
 
-#passes
-X.new('rubygems')
+# passes
+X.new('rubygems', 1)
 
-#fails
+# fails
 begin
-  X.new('diamonds')
+  X.new('diamonds', 2)
+rescue => e
+  puts e.message
+end
+
+# also fails
+begin
+  X.new('ruby mri', -1)
 rescue => e
   puts e.message
 end
