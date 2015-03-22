@@ -3,3 +3,4 @@
 * Xml binding (e.g.: 'a/b/c').
 * Multi-sourced BA's.
 * Add support for Range validations in BA's.
+* Create DSL for BA construction.
