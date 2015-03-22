@@ -1,6 +1,6 @@
 You can do validation on a [[Bindable attribute|Bindable attributes]].
 
-Following the last example we could validate `:name` as a String or a Symbol:
+Following the [[main example|Bindable attributes]], we could validate `:name` as a String or a Symbol:
 
 ```ruby
 class X
