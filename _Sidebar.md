@@ -2,6 +2,7 @@
  0. [[Validation|Bindable attributes: Validation]]
  0. [[Default values|Bindable attributes: Default values]]
  0. [[Coercion|Bindable attributes: Coercion]]
+ 0. [[Read only / Write only|Bindable attributes: Read only / Write only]]
 0. [[Hooks]]
 0. [[Changelog]]
 0. [[Future Work]]
