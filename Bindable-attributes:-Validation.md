@@ -20,6 +20,8 @@ In this case, name cannot be `nil`. It you wanted `nil` to be a valid, for examp
   bindable :name, validate: [String, Symbol, nil]
 ```
 
+Please refer to the [[default values|Bindable attributes: Default values]] page, for notes about `nil` values.
+
 Validation works with procs as well. In this case, a proc must have a single parameter which is the new value.
 
 ```ruby
