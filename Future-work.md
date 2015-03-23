@@ -15,6 +15,7 @@
 * Unify all event parameters into a single class, since it's easier to know what the passed class is, versus knowing what parameters to expect.
  * For example: `class Event < Struct.new(:event, :caller)`
  * Hooks would simply be `def my_hook(event)`
+ * NOTE: Can be made non breaking by confirming the arity of the callee: if == 1 then it's the new way, otherwise it's the old way. There might be edge cases.
 
 ## Tests
 * A BA with a [[hookable value|Hooks: Hookable objects]] must unbind when that value is changed for another one.
