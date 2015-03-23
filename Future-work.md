@@ -5,6 +5,7 @@
 
 ## New features
 ### Non-breaking
+* Automatically bind a BA to the `:on_changed` event of it's hookable value on assignment and automatically unbind on unassignment.
 * Xml binding (e.g.: `'a/b/c'`).
 * Multi-sourced BA's.
 * Create DSL for BA construction.
