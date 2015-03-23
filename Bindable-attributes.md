@@ -105,66 +105,21 @@ the output will be:
 => "Mary"
 ```
 
-## Removing bindings
-
-To remove a previously defined binding call the `#unbind_source(attr_name)` method. To remove all bindings for a given object, call the `#clear_bindings` method.
-
-## Read only / Write only
-
-BA's can be read-only and write-only. Read-only BA's are useful for reverse only bindings or when the object itself changes the value through the protected method `#set_value`. On the other hand, write-only BA's are best used as sources, though the owner object can call the `#get_value` to get the value of the BA.
-
-To define a BA as read-only or write-only, use the `:access` modifier.
-
-Here's an example of read-only and write-only BA's:
-
-```ruby
-class X
-  include Ducktape::Bindable
-
-  bindable :name, access: :readonly
-
-  #no need for this now
-  #
-  #def initialize(name = 'John')
-  #  self.name = name
-  #end
-end
-
-class Y
-  include Ducktape::Bindable
-
-  bindable :other_name, access: :writeonly
-end
-
-x = X.new
-y = Y.new
-
-y.bind :other_name, x, :name, :reverse
-y.other_name = 'Alex'
-
-puts x.name
-```
-
-Output:
-```ruby
-=> "Alex"
-```
-
 ## Hookable change notifications
 
 You can watch for changes in a BA by using the public instance method `#on_changed`. Here's an example:
 
 ```ruby
 def attribute_changed(event, caller, parms)
-  puts "#{owner.class}<#{caller.object_id.to_s(16)}> called the event #{event.inspect} and changed the attribute #{params[:attribute].inspect} from #{params[:old_value].inspect} to #{params[:value].inspect}"
+  puts "#{caller.class}<#{caller.object_id.to_s(16)}> called the event #{event.inspect} and changed the attribute #{params[:attribute].inspect} from #{params[:old_value].inspect} to #{params[:value].inspect}"
 end
 
 class X
   include Ducktape::Bindable
 
-  bindable :name, validate: [String, Symbol]
-  bindable :age, validate: Integer
-  bindable :points, validate: Integer
+  bindable :name, validate: [String, Symbol], default: ''
+  bindable :age, validate: Integer, default: 0
+  bindable :points, validate: Integer, default: 0
 
   def initialize(name, age, points)
     self.name = name
@@ -202,70 +157,4 @@ The `#on_changed` hook (not the `#on_changed` method itself) has the following a
 
 ## Hookable values
 
-BA's can be set with hookable values. When that value changes, the bound objects will be notified and call their respective hooks. So, instead of doing this:
-
-```ruby
-x.name = x.name.chop
-```
-
-it is possible to simply do:
-
-```ruby
-x.name.chop!
-```
-
-A hookable object can be created through the `Hookable::make_hooks` or `Hookable::make_handlers` methods. Here's an example to make a hookable `Array#shift` method.
-
-```ruby
-x = 10.times.to_a
-
-class << x
-  include Ducktape::Hookable
-
-  make_hooks :shift
-end
-
-x.on_shift { |*args| puts "x.on_shift #{args.inspect}" }
-
-x.shift
-```
-
-The output is:
-
-```ruby
-=> 'x.on_shift ["on_shift", [1, 2, 3, 4, 5, 6, 7, 8, 9], {:event=>:shift, :args=>[], :result=>0}]'
-```
-
-Obviously, this method can be directly used on classes, but it will affect all objects of that class:
-
-```ruby
-class Array
-  include Ducktape::Hookable
-  
-  make_hooks :shift
-end
-```
-
-This can be undesirable, so it is not provided by default in ducktape. You can activate this feature for `Array`, `Hash` or `String` classes by requiring the corresponding `ducktape/ext/array`, `ducktape/ext/hash` or `ducktape/ext/string` file.
-
-Writing all this code can be cumbersome, so a `Ducktape::def_hookable` and a `Ducktape::hookable` methods are provided. The first one defines what methods are to be considered hookable for what class. The second one changes an object, wrapping some of its methods (the ones specified in `::def_hookable`) to become hookable. This method always returns the object that was provided for the parameter so that the method can be used inline with the object creation.
-
-Here's an example of how to use these methods:
-
-```ruby
-# define the #on_shift and #on_append methods and make #shift and #<< hookable
-Ducktape.def_hookable(Array, 'shift', '<<' => 'append')
-
-x = Ducktape.hookable 10.times.to_a
-x.on_shift { |*args| puts "on_shift #{args.inspect}" }
-
-x.shift
-```
-
-Output:
-
-```ruby
-=> 'on_shift ["on_shift", [1, 2, 3, 4, 5, 6, 7, 8, 9], {:event=>"shift", :args=>[], :result=>0}]'
-```
-
-By default, the `Array`, `Hash` and `String` classes are already registered and you can call `Ducktape::hookable` with those types of objects.
+BA's can be set with [[hookable values|Hooks: Hookable objects]]. When that value changes, the bound objects will be notified and call their respective hooks.
