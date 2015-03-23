@@ -161,4 +161,4 @@ The `:on_changed` hook (not the `#on_changed` method itself) has the following a
 
 ## Hookable values
 
-BA's can be set with [[hookable values|Hooks: Hookable objects]]. When that value changes, the bound objects will be notified and call their respective hooks.
+BA's can also be set with [[hookable values|Hooks: Hookable objects]]. You can then, for example, call methods on the value itself that modify it's state and the BA will know about it, and call the respective hooks.
