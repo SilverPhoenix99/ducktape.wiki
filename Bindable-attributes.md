@@ -107,7 +107,9 @@ the output will be:
 
 ## Hookable change notifications
 
-You can watch for changes in a BA by using the public instance method `#on_changed`. Here's an example:
+If you don't want to create a bindable object, you can still watch for changes in a BA by using the public instance method `#on_changed`, which is provided through the [[Hookable|Hooks]] module.
+
+Here's an example:
 
 ```ruby
 def attribute_changed(event, caller, parms)
