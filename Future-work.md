@@ -16,6 +16,8 @@
  * For example: `class Event < Struct.new(:event, :caller)`
  * Hooks would simply be `def my_hook(event)`
  * NOTE: Can be made non breaking by confirming the arity of the callee: if == 1 then it's the new way, otherwise it's the old way. There might be edge cases.
+* Use module `include` and `prepend` for `Ducktape::hookable`. `prepend` makes `ducktape` unavailable in versions < 2.0:
+ * `spec.required_ruby_version = '>= 2'`
 
 ## Tests
 * A BA with a [[hookable value|Hooks: Hookable objects]] must unbind when that value is changed for another one.
