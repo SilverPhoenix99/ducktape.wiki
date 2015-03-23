@@ -1,0 +1,1 @@
+If you believe there is something that might be missing from the documentation, please feel free to open an [issue](https://github.com/SilverPhoenix99/ducktape/issues).
