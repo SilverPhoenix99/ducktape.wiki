@@ -1,4 +1,4 @@
-Ducktape comes with hooks that provide event notification to observer objects. Hooks can be used as a stand-alone feature. Additionally they are what power the `#on_changed` method for [[bindable attributes]].
+Ducktape comes with an observer pattern module that provide event notification, called hooks. These hooks can be used as a stand-alone feature. Additionally they are what power the `#on_changed` method for [[bindable attributes]].
 
 You can easily define a hook by using `Hookable::def_hook`:
 
