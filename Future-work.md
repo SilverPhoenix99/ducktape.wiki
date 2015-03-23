@@ -12,3 +12,6 @@
 
 ### Breaking
 * Strip the `'on_'` prefix in hookable events.
+
+## Tests
+* A BA with a [[hookable value|Hooks: Hookable objects]] must unbind when that value is changed for another one.
