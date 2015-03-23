@@ -21,4 +21,5 @@
  * `spec.required_ruby_version = '>= 2'`
 
 ## Tests
+* A BA must bind itself to the `:on_changed` event of it's new hookable value.
 * A BA with a [[hookable value|Hooks: Hookable objects]] must unbind when that value is changed for another one.
