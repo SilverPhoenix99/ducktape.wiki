@@ -113,7 +113,7 @@ Here's an example:
 
 ```ruby
 def attribute_changed(event, caller, parms)
-  puts "#{caller.class}<#{caller.object_id.to_s(16)}> called the event #{event.inspect} and changed the attribute #{params[:attribute].inspect} from #{params[:old_value].inspect} to #{params[:value].inspect}"
+  puts "#{caller.class}<#{caller.object_id.to_s(16)}> called the event #{event.inspect} and changed the attribute #{parms[:attribute].inspect} from #{parms[:old_value].inspect} to #{parms[:value].inspect}"
 end
 
 class X
