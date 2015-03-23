@@ -133,20 +133,22 @@ class X
   end
 end
 
-# oops, a misspelling...
+# oops, a misspelling in the name...
 x = X.new('Richad', 23, 150)
 
 # It's also useful to see changes outside of the class:
 x.on_changed('name') { |_, _, parms| puts "Hello #{parms[:value]}!" }
 
+# let's fix the misspelled name
 x.name = 'Richard'
 ```
 
 After calling `#name=`, the output should be something like:
 
-```ruby
-=> "Hello Richard!"
-=> 'X<14e35b4> called the event "on_changed" and changed the attribute "name" from "Richad" to "Richard"'
+```
+Hello Richard!
+X<328c884> called the event :on_changed and changed the attribute "name" from "Richad" to "Richard"
+=> "Richard"
 ```
 
 The `#on_changed` hook (not the `#on_changed` method itself) has the following arguments:
