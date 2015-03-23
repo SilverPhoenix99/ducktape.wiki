@@ -1,7 +1,10 @@
 ## Documentation
 * Document complex binding source paths (e.g.: `'A::b.c[0]'`).
+ * [[Bindable attributes: Binding source paths]]
 * Document Converters for binding sources.
+ * [[Bindable attributes: Binding source Converters]]
 * Document support for custom validation classes with registration.
+ * [[Bindable attributes: Custom validation]]
 
 ## New features
 ### Non-breaking
