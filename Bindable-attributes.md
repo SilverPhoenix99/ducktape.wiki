@@ -151,7 +151,7 @@ X<328c884> called the event :on_changed and changed the attribute "name" from "R
 => "Richard"
 ```
 
-The `#on_changed` hook (not the `#on_changed` method itself) has the following arguments:
+The `:on_changed` hook (not the `#on_changed` method itself) has the following arguments:
 * the name of the event (in this case, `'on_changed'`)
 * the caller/owner of the BA (the instance that sent the message),
 * a hash containing
