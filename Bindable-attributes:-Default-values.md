@@ -14,4 +14,4 @@ class X
 end
 ```
 
-Note that if you introduce [[validation]] without allowing `nil`, you must provide a default value, otherwise Ducktape will complain about the value not being initialized.
+Note that if you introduce [[validation|Bindable attributes: validation]] without allowing `nil`, you must provide a default value, otherwise Ducktape will complain about the value not being initialized.
