@@ -1,6 +1,6 @@
 * **0.5.0** March 22, 2015
  * Added option for hooks to not have any parameter.
- * Bindable atrribute's getter and setter now accept a symbol as a method's name.
+ * Bindable attribute's getter and setter now accept a symbol as a method's name.
  * Removed `BindableAttribute#value=` and made `BindableAttribute#set_value` public.
  * `Bindable#set_value` accepts a block that is only executed if the value was changed.
  * Use `require_relative`, so it doesn't depend on being a gem.
