@@ -15,7 +15,7 @@
 * Add special default event definitions for `Ducktape::def_hookable` and `::def_hook`. For example, define `append` for `<<`. This would allow the code `Ducktape.def_hookable(Array, '<<')` to automatically define the `'on_append'` event.
 * Make it possible to add hooks as a object-method_name pair: `on_changed :attribute, [obj, :attribute_changed]`. This looks like a cleaner hook key.
 * Add named hooks: `on_changed :attr, [obj, :attr_changed], as: :attr_changed_1`
-* A Bindable should be a Hookable.
+* A `Bindable` should be a `Hookable`.
 
 ### Breaking
 * Strip the `'on_'` prefix in hookable events.
