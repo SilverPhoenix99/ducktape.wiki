@@ -16,6 +16,7 @@
 * Make it possible to add hooks as a object-method_name pair: `on_changed :attribute, [obj, :attribute_changed]`. This looks like a cleaner hook key.
 * Add named hooks: `on_changed :attr, [obj, :attr_changed], as: :attr_changed_1`
 * A `Bindable` should be a `Hookable`.
+* Put attributes (e.g. `@name`) in the `Bindable` object instead of the `BindableAttribute`.
 
 ### Breaking
 * Strip the `'on_'` prefix in hookable events.
