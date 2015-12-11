@@ -26,6 +26,7 @@
  * NOTE: Can be made non breaking by confirming the arity of the callee: if == 1 then it's the new way, otherwise it's the old way. There might be edge cases.
 * Use module `include` and `prepend` for `Ducktape::hookable`. `prepend` makes `ducktape` unavailable in versions < 2.0:
  * `spec.required_ruby_version = '>= 2'`
+* Unify hooks with handlers: pass an option to call_hooks to indicate if it will call hooks as if they are handlers. Something like `call_hooks :on_changed, handler: true`
 
 ## Tests
 * A BA must bind itself to the `:on_changed` event of it's new [[hookable value|Hooks: Hookable objects]].
